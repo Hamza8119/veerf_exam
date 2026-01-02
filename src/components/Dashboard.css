@@ -1,0 +1,225 @@
+/* 1. Reset Global: Hada darori bach t7eyed ay khwa f l-jnabb */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --sidebar-bg: #2d3e33;
+  --main-bg: #4a6353;
+  --primary-teal: #5ec4b1;
+  --text-gray: #7d8a80;
+}
+
+/* 2. Wrapper: Force height w width dyal l-ecran kamel */
+.dashboard-wrapper {
+  display: flex;
+  width: 100vw;         /* 100% dyal l-ard */
+  height: 100vh;        /* 100% dyal l-height */
+  background-color: var(--sidebar-bg);
+  font-family: 'Inter', sans-serif;
+  overflow: hidden;     /* Bach mat-kounch double scrollbar */
+}
+
+/* 3. Sidebar: Tabta f blast'ha */
+.sidebar {
+  width: 240px;
+  min-width: 240px;    /* Bach mat-t-kmechch (shrink) */
+  padding: 30px 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 4. Main Content: Hada huwwa li ghadi i-tira l-jiha l-khra */
+.main-content {
+  flex: 1;              /* Kiy-khod ga3 l-moussa7a li bqat khawya f l-ard */
+  height: 100vh;
+  
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;     /* Scroll i-koun ghir hna l-west */
+  padding: 0px 0px;
+}
+
+/* --- Baqi l-CSS (Design) --- */
+
+.logo-section { display: flex; align-items: center; gap: 10px; margin-bottom: 50px; }
+.logo-circle { width: 32px; height: 32px; background: white; border-radius: 50%; }
+.logo-text { color: #d4e2d4; font-weight: bold; letter-spacing: 1px; }
+
+.nav-menu { flex-grow: 1; }
+.nav-item {
+  display: flex; align-items: center; gap: 20px; padding: 12px 15px;
+  color: #9eb1a4; cursor: pointer; border-radius: 8px; margin-bottom: 18px; transition: 0.3s;
+}
+.nav-item.active, .nav-item:hover { background: rgba(255, 255, 255, 0.05); color: white; }
+
+.top-header { display: flex; justify-content: space-between; background-color: var(--sidebar-bg);padding: 20px 40px 3px 40px; /* Padding kbir l-teht bach t-tira s-sf7a */ align-items: center; margin-bottom: 30px; }
+.search-bar { position: relative; width: 60%; }
+.search-bar input {
+  width: 100%; background:white; border: none;
+  border-radius: 30px; padding: 10px 15px 10px 45px; color: white; outline: none;
+}
+.search-icon { position: absolute; left: 15px; top: 10px; color: #0f0e0e; }
+
+.user-profile { display: flex; align-items: center; gap: 20px; color: white; }
+.avatar { width: 40px; height: 40px; border-radius: 50%; border: 2px solid var(--primary-teal); }
+.title-small { font-weight: 300; font-size: 20px; color: #000000 !important; opacity: 0.8;}
+.main-number { font-size: 70px; font-weight: 800; margin: 10px 0 30px 0; color: rgb(0, 0, 0) !important; opacity: 0.8;}
+
+.stats-overview {
+  background: linear-gradient(90deg, 
+  #96b18a 0%, 
+  #588157 39%, 
+  rgba(58, 90, 64, 0.71) 100%
+);
+  padding: 20px 40px 60px 40px; /* Padding kbir l-teht bach t-tira s-sf7a */
+  position: relative;
+  width: 100%;
+}
+
+.title-small {
+  font-weight: 300;
+  font-size: 22px;
+  color: #d4e2d4;
+  text-transform: lowercase; /* b7al tswira */
+  margin-bottom: 5px;
+}
+
+.main-number {
+  font-size: 90px;
+  font-weight: 800;
+  color: white;
+  margin-bottom: 30px;
+  line-height: 1;
+}
+
+/* Container dial r-rajel (ila bghiti t-zido f l-imin) */
+.stats-overview::after {
+
+  content: "";
+  position: absolute;
+  /* Zid kber had l-rqam bach t-ched s-sf7a */
+  right: 20px; 
+  bottom: 0;
+  /* Kber l-moussa7a dial l-image */
+  width: 550px;  /* Knet 350px, daba kber-naha */
+  height: 500px; /* Knet 400px, daba kber-naha */
+  
+  /* Had l-image khass s-smiya dialha tkon m9adda f l-assets */
+  background-image: url('../assets/dec.png'); 
+  
+  /* Bach t-kber l-image dakhil l-container bla ma t-qte3 */
+  background-size: contain; 
+  background-repeat: no-repeat;
+  background-position: bottom right;
+  
+  /* Bach t-ji mour l-ktiba dial 104 walakin fouq l-background */
+  z-index: 1; 
+  
+  /* Ila bghiti t-زيد t-7rekha chwiya */
+  pointer-events: none; 
+}
+
+.stats-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+  position: relative;
+  z-index: 2; /* Bach i-ji fouq t-swira d r-rajel */
+}
+
+.stat-card {
+  background: rgba(255, 255, 255, 0.2); /* Transparent chwiya b7al tswira */
+  backdrop-filter: blur(10px);
+  padding: 30px;
+  color: #333; /* Text l-dakhil i-kon dark chwiya */
+  background-color: rgba(255, 255, 255, 0.85); /* Glassmorphism light */
+  box-shadow: 0 4px 4px 0 rgba(0,0,0,0.1);
+}
+
+.stat-label {
+  display: block;
+  font-weight: 700;
+  font-size: 16px;
+  color: #444;
+}
+
+.stat-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+
+.stat-value {
+  font-size: 45px;
+  font-weight: 800;
+}
+
+.trend-badge {
+  background: #e6f9f0;
+  color: #27ae60;
+  padding: 6px 15px;
+  border-radius: 6px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+  
+}
+.logout-btn {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 15px;
+  color: #ff6b6b; /* Lawn l-kherouj kima f tswira */
+  cursor: pointer;
+  font-weight: bold;
+  margin-top: auto; /* Dima l-teht */
+}
+.sidebar-images{
+  display: flex; justify-content: center; margin-bottom: 20px;
+}
+.table-section { background: white; padding: 30px; color: #333;}
+.table-header{
+  display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px;
+
+}
+.custom-table { width: 100%; border-collapse: collapse; }
+.custom-table th { text-align: left; color: #00897b; font-size: 13px; border-bottom: 1px solid #eee; padding-bottom: 15px; }
+.custom-table td { padding: 15px 0; border-bottom: 1px solid #f8f8f8; font-size: 14px; }
+
+.status-pill { padding: 5px 12px; border-radius: 4px; font-size: 12px; font-weight: bold; }
+.en-cours { background: #e0f2f1; color: #00897b; }
+.déposé { background: #fff3e0; color: #fb8c00; }
+.conformé { background: #ffebee; color: #e53935; }
+
+.action-buttons { display: flex; gap: 15px; margin-top: 30px; }
+.btn { padding: 10px 20px; border-radius: 25px; font-weight: bold; cursor: pointer; transition: 0.2s; }
+.btn-filled { background: var(--primary-teal); color: white; border: none; }
+.btn-outline { border: 2px solid var(--primary-teal); color: var(--primary-teal); background: transparent; }
+.export-btn { margin-left: auto; }
+.notification-icon {
+  position: relative;
+  display: inline-block;
+}
+
+.notification-badge {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  background-color: red;
+  color: white;
+  font-size: 10px;
+  width: 15px;
+  height: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+}
+.bell-icon {
+  cursor: pointer;
+}
