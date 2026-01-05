@@ -48,10 +48,10 @@ const Dashboard = () => {
         </div>
         <nav className="nav-menu">
           <Link to="/" className="nav-item active">
-            <LayoutDashboard color="#ECF39E" size={20}/> Dashboard
+            <LayoutDashboard color="#ECF39E" size={20}/> Tableau de
           </Link>
           <Link to="/tableaude" className="nav-item">
-            <FileText color="#ECF39E" size={20}/> Tableau de
+            <FileText color="#ECF39E" size={20}/>  Filéres
           </Link>
           <Link to="/modules" className="nav-item">
             <BookOpen color="#ECF39E" size={20}/> Modules
@@ -67,9 +67,8 @@ const Dashboard = () => {
           <img src={image19} alt="" />
           <img src={image18} alt="" />
         </div>
-        <div className="logout-btn">
-          <LogOut color="#ECF39E" size={20}/> Logout
-        </div>
+          <Link to="/login" className="nav-item"><LogOut size={20}/> Logout</Link>
+        
       </aside>
 
       {/* Main */}

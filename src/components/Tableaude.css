@@ -182,7 +182,7 @@
 .sidebar-images{
   display: flex; justify-content: center; margin-bottom: 20px;
 }
-.table-container { background-color: white; padding: 30px; color: #333;   flex: 1 ; /* يشد المساحة الكاملة */
+.table-container { background-color: white; padding: 30px; color: #333;   flex: 1 ;  
 }
 .table-header{
   display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px;

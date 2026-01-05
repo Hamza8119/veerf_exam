@@ -96,14 +96,15 @@ const Affectations = () => {
       <aside className="sidebar">
         <div className="logo-section"><div className="logo-circle"><img src={logo} alt="logo" /></div><span className="logo-text">CENTRE MIXTE</span></div>
         <nav className="nav-menu">
-          <Link to="/" className="nav-item active"><LayoutDashboard size={20}/> Dashboard</Link>
-          <Link to="/tableaude" className="nav-item"><FileText size={20}/> Tableau</Link>
-          <Link to="/modules" className="nav-item"><BookOpen size={20}/> Modules</Link>
-          <Link to="/affectations" className="nav-item"><UserPlus size={20}/> Affectations</Link>
-          <Link to="/statistique" className="nav-item"><BarChart3 size={20}/> Statistiques</Link>
+          <Link to="/" className="nav-item active"><LayoutDashboard color="#ECF39E" size={20}/> Tableau de</Link>
+          <Link to="/tableaude" className="nav-item"><FileText color="#ECF39E" size={20}/> Filéres</Link>
+          <Link to="/modules" className="nav-item"><BookOpen color="#ECF39E" size={20}/> Modules</Link>
+          <Link to="/affectations" className="nav-item"><UserPlus color="#ECF39E" size={20}/> Affectations</Link>
+          <Link to="/statistique" className="nav-item"><BarChart3 color="#ECF39E" size={20}/> Statistiques</Link>
         </nav>
         <div className="sidebar-images"><img src={image19} alt="" /><img src={image18} alt="" /></div>
-        <div className="logout-btn"><LogOut size={20}/> Logout</div>
+        <Link to="/login" className="nav-item"><LogOut size={20}/> Logout</Link>
+        
       </aside>
 
       <main className="main-content">
@@ -112,7 +113,7 @@ const Affectations = () => {
           <div className="user-profile">
             <div className="notification-icon"><Bell size={20}/><span className="notification-badge">0</span></div>
             <div className="notification-icon"><MessageCircle size={20}/><span className="notification-badge">0</span></div>
-            <img src="https://i.pravatar.cc/150?u=12" alt="admin" className="avatar"/>
+            <img src="https://i.pravatar.cc/150?u=12" alt="admin" className="avatar" />
             <div><strong>Directeur</strong><br/><small>OFPPT</small></div>
           </div>
         </header>
@@ -136,40 +137,43 @@ const Affectations = () => {
           </div>
         </section>
         <div className="affectations-page">
-          <h1>Affectations Modules</h1>
+          <h1 className='h1-1'>Affectations Modules</h1>
 
           <div className="blocs-container">
             {/* Bloc Responsable */}
             <div className="bloc">
              <h2 className='h2-2'>Affecter Responsable</h2>
-              <select name="module" value={responsableForm.module} onChange={handleResponsableChange}>
+              <select className='inpt' name="module" value={responsableForm.module} onChange={handleResponsableChange}>
                 <option value="">--Choisir Module--</option>
                 {modules.map((m, i) => <option key={i} value={m.code}>{m.code} - {m.nom}</option>)}
               </select>
-              <select name="responsable" value={responsableForm.responsable} onChange={handleResponsableChange}>
+              <select className='inpt' name="responsable" value={responsableForm.responsable} onChange={handleResponsableChange}>
                 <option value="">--Choisir Responsable--</option>
                 {formateurs.map((f,i) => <option key={i} value={f}>{f}</option>)}
               </select>
-              <button onClick={addResponsable}>Enregistrer l'Affectation Responsable</button>
+              <button className='btn5' onClick={addResponsable}>Enregistrer l'Affectation Responsable</button>
             </div>
 
             {/* Bloc Vérificateur */}
             <div className="bloc">
               <h2 className='h2-2'>Affecter Vérificateur</h2>
-              <select name="module" value={verificateurForm.module} onChange={handleVerificateurChange}>
+              <select className='inpt' name="module" value={verificateurForm.module} onChange={handleVerificateurChange}>
                 <option value="">--Choisir Module--</option>
                 {modules.map((m,i) => <option key={i} value={m.code}>{m.code} - {m.nom}</option>)}
               </select>
-              <select name="verificateur" value={verificateurForm.verificateur} onChange={handleVerificateurChange}>
+              <select className='inpt' name="verificateur" value={verificateurForm.verificateur} onChange={handleVerificateurChange}>
                 <option value="">--Choisir Vérificateur--</option>
                 {formateurs.map((f,i) => <option key={i} value={f}>{f}</option>)}
               </select>
-              <button onClick={addVerificateur}>Affecter Vérificateur</button>
+              <button className='btn5' onClick={addVerificateur}>Affecter Vérificateur</button>
             </div>
           </div>
 
-          <h2>Historique des Affectations</h2>
-          <table className="historique-table">
+          <div className="table-container">
+            <h2 className='h2-4'>Historique des Affectations</h2>
+            <div className='table-header'>
+            
+          <table className="custom-table">
             <thead>
               <tr>
                 <th>Module</th>
@@ -191,6 +195,8 @@ const Affectations = () => {
               ))}
             </tbody>
           </table>
+          </div>
+            </div>
         </div>
       </main>
     </div>

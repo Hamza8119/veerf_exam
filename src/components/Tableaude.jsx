@@ -92,19 +92,19 @@ const Tableaude = () => {
 
         <nav className="nav-menu">
           <Link to="/" className="nav-item active">
-            <LayoutDashboard size={20}/> Dashboard
+            <LayoutDashboard color="#ECF39E" size={20}/> Tableau de
           </Link>
           <Link to="/tableaude" className="nav-item">
-            <FileText size={20}/> Tableau
+            <FileText color="#ECF39E" size={20}/> Filéres
           </Link>
           <Link to="/modules" className="nav-item">
-            <BookOpen size={20}/> Modules
+            <BookOpen color="#ECF39E" size={20}/> Modules
           </Link>
           <Link to="/affectations" className="nav-item">
-            <UserPlus size={20}/> Affectations
+            <UserPlus color="#ECF39E" size={20}/> Affectations
           </Link>
           <Link to="/statistique" className="nav-item">
-            <BarChart3 size={20}/> Statistiques
+            <BarChart3 color="#ECF39E" size={20}/> Statistiques
           </Link>
         </nav>
 
@@ -113,9 +113,8 @@ const Tableaude = () => {
           <img src={image18} alt="" />
         </div>
 
-        <div className="logout-btn">
-          <LogOut size={20}/> Logout
-        </div>
+        <Link to="/login" className="nav-item"><LogOut size={20}/> Logout</Link>
+       
       </aside>
 
       {/* ===== Main ===== */}
